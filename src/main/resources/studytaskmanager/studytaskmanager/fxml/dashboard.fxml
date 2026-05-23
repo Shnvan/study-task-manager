@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="640.0" prefWidth="980.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="studytaskmanager.studytaskmanager.controllers.DashboardController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="top-bar">
+            <padding>
+                <Insets bottom="14.0" left="24.0" right="24.0" top="14.0" />
+            </padding>
+            <Label styleClass="nav-title" text="Study Task Manager" />
+            <HBox alignment="CENTER_RIGHT" spacing="10.0" HBox.hgrow="ALWAYS">
+                <Button onAction="#goToTasks" text="Tasks" />
+                <Button onAction="#goToSubjects" text="Subjects" />
+                <Button onAction="#goToProfile" text="Profile" />
+                <Button onAction="#logout" styleClass="danger-button" text="Logout" />
+            </HBox>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="24.0">
+            <padding>
+                <Insets bottom="32.0" left="32.0" right="32.0" top="32.0" />
+            </padding>
+            <Label fx:id="welcomeLabel" styleClass="page-title" text="Welcome" />
+            <GridPane hgap="18.0" vgap="18.0">
+                <VBox styleClass="metric-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label styleClass="metric-label" text="Total tasks" />
+                    <Label fx:id="totalTasksLabel" styleClass="metric-value" text="0" />
+                </VBox>
+                <VBox styleClass="metric-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label styleClass="metric-label" text="Pending" />
+                    <Label fx:id="pendingTasksLabel" styleClass="metric-value" text="0" />
+                </VBox>
+                <VBox styleClass="metric-card" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <Label styleClass="metric-label" text="Completed" />
+                    <Label fx:id="completedTasksLabel" styleClass="metric-value" text="0" />
+                </VBox>
+                <VBox styleClass="metric-card" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <Label styleClass="metric-label" text="Due in 7 days" />
+                    <Label fx:id="upcomingTasksLabel" styleClass="metric-value" text="0" />
+                </VBox>
+            </GridPane>
+            <HBox spacing="12.0">
+                <Button onAction="#goToTasks" styleClass="primary-button" text="Open Tasks" />
+                <Button onAction="#goToSubjects" text="Manage Subjects" />
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
